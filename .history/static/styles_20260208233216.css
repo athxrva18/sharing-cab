@@ -1,0 +1,169 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #f5f5f5;
+  color: #222;
+  position: relative;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: url("/static/broadridge.png") center / cover no-repeat;
+  opacity: 0.5;
+  z-index: -1;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+.subtitle {
+  margin: 8px 0 20px;
+  color: #555;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabs input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.tabs label {
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+#tab-add:checked + label,
+#tab-list:checked + label,
+#tab-groups:checked + label {
+  background: #333;
+  color: #fff;
+  border-color: #333;
+}
+
+.tab-panel {
+  display: none;
+  width: 100%;
+}
+
+#tab-add:checked ~ #panel-add,
+#tab-list:checked ~ #panel-list,
+#tab-groups:checked ~ #panel-groups {
+  display: block;
+}
+
+.section {
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 16px;
+  margin: 16px 0;
+}
+
+.form-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.field input {
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.primary {
+  border: none;
+  background: #333;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.status {
+  color: #a33;
+}
+
+.card-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.card {
+  border-radius: 6px;
+  padding: 10px;
+  background: #fafafa;
+  border: 1px solid #e2e2e2;
+}
+
+.group-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.group {
+  border-radius: 6px;
+  padding: 10px;
+  background: #fafafa;
+  border: 1px solid #e2e2e2;
+}
+
+.group ul {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.group li {
+  padding: 8px;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+}
+
+@media (max-width: 600px) {
+  .field.full {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Cab Sharing</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-content">
+          <p class="eyebrow">City Commute Program</p>
+          <h1>Employee Cab Sharing</h1>
+          <p class="subtitle">
+            Add employees, view the roster, and auto-club them into nearby groups of 3 for shared cabs.
+          </p>
+        </div>
+        <div class="hero-graphic" aria-hidden="true"></div>
+      </header>
+
+      <section class="panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="add">Add Employee</button>
+          <button class="tab" data-tab="list">Employee List</button>
+          <button class="tab" data-tab="groups">Group of 3</button>
+        </div>
+
+        <div class="tab-content active" id="tab-add">
+          <form id="employee-form" class="form-grid">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Aditi Kulkarni" required />
+            </div>
+            <div class="field">
+              <label for="emp_id">Emp ID</label>
+              <input id="emp_id" name="emp_id" type="text" placeholder="EMP-1042" required />
+            </div>
+            <div class="field">
+              <label for="location">Location</label>
+              <input id="location" name="location" type="text" placeholder="Andheri East" required />
+            </div>
+            <div class="field">
+              <label for="lat">Lat</label>
+              <input id="lat" name="lat" type="number" step="any" placeholder="19.1136" required />
+            </div>
+            <div class="field">
+              <label for="lng">Lng</label>
+              <input id="lng" name="lng" type="number" step="any" placeholder="72.8697" required />
+            </div>
+            <div class="field full">
+              <button type="submit" class="primary">Add Employee</button>
+              <span id="form-status" class="status"></span>
+            </div>
+          </form>
+        </div>
+
+        <div class="tab-content" id="tab-list">
+          <div class="section-header">
+            <h2>Added Employees</h2>
+            <button class="ghost" id="refresh-list">Refresh</button>
+          </div>
+          <div id="employee-list" class="card-grid"></div>
+        </div>
+
+        <div class="tab-content" id="tab-groups">
+          <div class="section-header">
+            <h2>Cab Groups (3)</h2>
+            <button class="ghost" id="refresh-groups">Refresh</button>
+          </div>
+          <div id="group-list" class="group-stack"></div>
+        </div>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

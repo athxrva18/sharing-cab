@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Employee Cab Sharing</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <h1>Broadridge Employee Cab Sharing</h1>
+      <p class="subtitle">
+        Add employees, view the list, and group them in sets of 3 by nearby location.
+      </p>
+
+      <div class="tabs">
+        <input type="radio" name="tab" id="tab-add" checked />
+        <label for="tab-add">Add Employee</label>
+
+        <input type="radio" name="tab" id="tab-list" />
+        <label for="tab-list">Added Employees</label>
+
+        <input type="radio" name="tab" id="tab-groups" />
+        <label for="tab-groups">Cab Groups</label>
+
+        <section class="section tab-panel" id="panel-add">
+          <h2>Add Employee</h2>
+          <form class="form-grid" method="post" action="/add">
+            <div class="field">
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text"  required />
+            </div>
+            <div class="field">
+              <label for="emp_id">Emp ID</label>
+              <input id="emp_id" name="emp_id" type="text"  required />
+            </div>
+            <div class="field">
+              <label for="location">Location</label>
+              <input id="location" name="location" type="text"  required />
+            </div>
+            <div class="field">
+              <label for="lat">Lat</label>
+              <input id="lat" name="lat" type="number" step="any"  required />
+            </div>
+            <div class="field">
+              <label for="lng">Lng</label>
+              <input id="lng" name="lng" type="number" step="any"  required />
+            </div>
+          <div class="field full">
+            <button type="submit" class="primary">Add Employee</button>
+            {% if message %}
+            <span class="status">{{ message }}</span>
+            {% endif %}
+          </div>
+        </form>
+        </section>
+
+        <section class="section tab-panel" id="panel-list">
+          <h2>Added Employees</h2>
+          <div class="card-grid">
+            {% for emp in employees %}
+            <div class="card">
+              <h3>{{ emp.name }}</h3>
+              <p>Emp ID: {{ emp.emp_id }}</p>
+              <p>{{ emp.location }}</p>
+              <p>Lat {{ "%.4f" | format(emp.lat) }}, Lng {{ "%.4f" | format(emp.lng) }}</p>
+            </div>
+            {% else %}
+            <p>No employees added yet.</p>
+            {% endfor %}
+          </div>
+        </section>
+
+        <section class="section tab-panel" id="panel-groups">
+          <h2>Cab Groups (3)</h2>
+          <div class="group-stack">
+            {% for group in groups %}
+            <div class="group">
+              <h3>Group {{ loop.index }}</h3>
+              <ul>
+                {% for emp in group %}
+                <li>
+                  <strong>{{ emp.name }}</strong> ({{ emp.emp_id }}) - {{ emp.location }}
+                  <div>Lat {{ "%.4f" | format(emp.lat) }}, Lng {{ "%.4f" | format(emp.lng) }}</div>
+                </li>
+                {% endfor %}
+              </ul>
+            </div>
+            {% else %}
+            <p>Add employees to generate groups.</p>
+            {% endfor %}
+          </div>
+        </section>
+      </div>
+    </div>
+  </body>
+</html>
